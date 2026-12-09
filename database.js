@@ -22,10 +22,20 @@ const execute = async(query) => {
 // table creation
 const createTblQuery = `
     CREATE TABLE IF NOT EXISTS "posttable" (
-	    "id" SERIAL PRIMARY KEY,         
-	    "title" VARCHAR(200) NOT NULL,
-	    "body" VARCHAR(200) NOT NULL,
-        "urllink" VARCHAR(200)  
+	    "postId" SERIAL PRIMARY KEY,         
+	    "userName" VARCHAR(200) NOT NULL,
+        "creationTime" TIMESTAMP NOT NULL, 
+        "userPicture" NOT NULL, 
+	    "postText" VARCHAR(200) NOT NULL,
+        "postPhoto", 
+        "likes" NOT NULL,
+        "liked" BOOLEAN DEFAULT false NOT NULL,
+        "urllink" VARCHAR(200)
+    );
+    CREATE TABLE IF NOT EXISTS "users" (
+        "id" SERIAL PRIMARY KEY,
+        "email" VARCHAR(200) NOT NULL,
+        "password" VARCHAR(200) NOT NULL
     );`;
 
 
