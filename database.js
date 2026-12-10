@@ -25,19 +25,17 @@ const createTblQuery = `
 	    "postId" SERIAL PRIMARY KEY,         
 	    "userName" VARCHAR(200) NOT NULL,
         "creationTime" TIMESTAMP NOT NULL, 
-        "userPicture" NOT NULL, 
+        "userPicture" VARCHAR(200) NOT NULL, 
 	    "postText" VARCHAR(200) NOT NULL,
-        "postPhoto", 
-        "likes" NOT NULL,
-        "liked" BOOLEAN DEFAULT false NOT NULL,
-        "urllink" VARCHAR(200)
+        "postPhoto" VARCHAR(200), 
+        "likes" INTEGER NOT NULL,
+        "liked" BOOLEAN DEFAULT false NOT NULL
     );
     CREATE TABLE IF NOT EXISTS "users" (
         "id" SERIAL PRIMARY KEY,
         "email" VARCHAR(200) NOT NULL,
         "password" VARCHAR(200) NOT NULL
     );`;
-
 
 // response to the query
 execute(createTblQuery).then(result => {
