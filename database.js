@@ -16,9 +16,9 @@ const pool = new Pool({
 const createTablesQueries = [
     `CREATE TABLE IF NOT EXISTS "users" (
     "id" SERIAL PRIMARY KEY,
-    "email" VARCHAR(200) NOT NULL;
+    "email" VARCHAR(200) NOT NULL,
     "password" VARCHAR(200) NOT NULL;
-    );`
+    );`,
     // makes sure that two users can not have the same email
     `CREATE UNIQUE INDEX IF NOT EXISTS "users_email_key" ON "users" ("email");`,
     `CREATE TABLE IF NOT EXISTS "posts" (
