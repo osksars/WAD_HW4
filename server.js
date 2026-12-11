@@ -141,21 +141,26 @@ app.get('/api/posts', async (req, res) => {
         const posts = await pool.query(
             "SELECT * FROM posttable"
         );
-        res.json(posts.rows);
+        const response = res.json(posts.rows);
+
+        for (el in response):
+
+
+
     } catch (err) {
         console.error(err.message);
     }
 });
 
-app.get('/api/posts/:id', async (req, res) => {
+app.get('/api/posts/:postId', async (req, res) => {
     try {
-        console.log("get a post with route parameter  request has arrived");
+        console.log("get a post with route parameter request has arrived");
         // The req.params property is an object containing properties mapped to the named route "parameters". 
         // For example, if you have the route /posts/:id, then the "id" property is available as req.params.id.
-        const { id } = req.params; // assigning all route "parameters" to the id "object"
+        const { postId } = req.params; // assigning all route "parameters" to the id "object"
         const posts = await pool.query( // pool.query runs a single query on the database.
             //$1 is mapped to the first element of { id } (which is just the value of id). 
-            "SELECT * FROM posttable WHERE id = $1", [id]
+            "SELECT * FROM posttable WHERE postId = $1", [postId]
         );
         res.json(posts.rows[0]);
         // we already know that the row array contains a single element, and here we are trying to access it
