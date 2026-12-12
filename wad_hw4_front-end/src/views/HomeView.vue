@@ -29,7 +29,7 @@ export default {
         .then((response) => response.json())
         .then((data) => {
           console.log('jwt removed');
-          location.assign("/"); // why redirect to the home directory?
+          location.assign("/#/login");
         })
         .catch((e) => {
           console.log("error logout");

@@ -6,20 +6,22 @@ import SignupView from '../views/SignupView.vue';
 import AddPostView from '../views/AddPostView.vue';
 import PostView from '../views/PostView.vue';
 import PostsView from '../views/PostsView.vue';
+import auth from '../Auth.js';
 
 const routes = [
   {
     path: '/',
     name: 'home',
     component: HomeView,
-    beforeEnter: async (to, from, next) => {
-      let authResult = await auth.authenticated();
-      if (!authResult) {
-        next('/login')
-      } else {
-        next();
-      }
-    }
+    // beforeEnter: async (to, from, next) => {
+    //   let authResult = await auth.authenticated();
+    //   console.log('Home guard received:', authResult);
+    //   if (!authResult) {
+    //     next('/login')
+    //   } else {
+    //     next();
+    //   }
+    // }
   },
   {
     path: '/contactus',

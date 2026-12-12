@@ -16,6 +16,12 @@
 <script>
 export default {
   name: 'SignupComponent',
+  data() {
+    return {
+      email: '',
+      password: ''
+    }
+  },
   props: {
   },
   methods: {

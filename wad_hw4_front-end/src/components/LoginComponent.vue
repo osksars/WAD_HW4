@@ -17,10 +17,16 @@
 <script>
 export default {
   name: 'LoginComponent',
+  data() {
+    return {
+      email: '',
+      password: ''
+    }
+  },
   methods: {
     login() {
       var data = { email: this.email, password: this.password };
-      fetch("http://localhost:3000/auth/login", {
+      return fetch("http://localhost:3000/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json", },
         credentials: 'include',
@@ -30,6 +36,7 @@ export default {
         .then(() => {
           console.log(data);
           location.assign("/");
+          
         })
         .catch((e) => {
           console.log("error");

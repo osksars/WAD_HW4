@@ -7,10 +7,10 @@ export default {
             .then((response) => response.json())
             .then((data) => {
                 this.user.authenticated = data.authenticated;
+                return this.user.authenticated;
             })
             .catch((e) => {
                 console.log("error logout");
             });
-        return this.user.authenticated;
     }
 }
