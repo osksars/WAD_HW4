@@ -1,5 +1,19 @@
 <template>
-  <div class="contact">
-    <h1>This is an contact us page.</h1>
-  </div>
+
+  <HeaderComponent></HeaderComponent>
+
 </template>
+
+<script>
+import HeaderComponent from '@/components/HeaderComponent.vue';
+
+export default {
+  name: 'ContactUsView',
+  components: {
+    HeaderComponent
+  }
+}
+</script>
+
+<style scoped>
+</style>

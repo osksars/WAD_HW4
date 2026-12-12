@@ -1,24 +1,10 @@
 <template>
-  <!-- ONE post. it only receives the post's id and gets all content from the Vuex store -->
-  <article v-if="post" class="post">
-    <div class="post-header">
-      <div class="author-info">
-        <img class="userPicture" :src="post.userPicture" :alt="'Avatar of ' + post.userName" />
-        <span class="userName">{{ post.userName }}</span>
-      </div>
-      <span class="time">{{ formatDate(post.creationTime) }}</span>
-    </div>
+  
+  <div>
+    <router-link to="/">Update</router-link> or
+    <router-link to="/">Delete</router-link>
+  </div>
 
-    <div class="post-body">
-      <span class="postText">{{ post.postText }}</span>
-      <img v-if="post.postPhoto" :src="post.postPhoto" :alt="'Photo from ' + post.userName" class="postPhoto" />
-    </div>
-
-    <div class="post-footer">
-      <button class="like-btn" :class="{ liked: post.liked }" aria-label="Like this post" @click="like">👍</button>
-      <span class="likes-count">{{ post.likes }} likes</span>
-    </div>
-  </article>
 </template>
 
 <script>
@@ -47,9 +33,6 @@ export default {
         day: 'numeric',
         year: 'numeric'
       })
-    },
-    like () {
-      this.$store.commit('toggleLike', this.postId)
     }
   }
 }

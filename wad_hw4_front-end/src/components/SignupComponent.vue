@@ -1,4 +1,9 @@
 <template>
+
+  <div>
+    <router-link to="/">Signup</router-link>
+  </div>
+
 </template>
 
 <script>

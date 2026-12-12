@@ -9,11 +9,33 @@ const routes = [
   },
   {
     path: '/contactus',
-    name: 'contact us',
-    // route level code-splitting
-    // this generates a separate chunk (about.[hash].js) for this route
-    // which is lazy-loaded when the route is visited.
-    component: () => import(/* webpackChunkName: "about" */ '../views/ContactUsView.vue')
+    name: 'contactus',
+    component: () => import('../views/ContactUsView.vue')
+  },
+  {
+    path: '/login',
+    name: 'login',
+    component: () => import('../components/LoginComponent.vue')
+  },
+  {
+    path: '/signup',
+    name: 'signup',
+    component: () => import('../components/SignupComponent.vue') 
+  },
+  {
+    path: '/addpost',
+    name: 'add post',
+    component: () => import('../components/AddPostComponent.vue')
+  },
+  {
+    path: '/post',
+    name: 'post',
+    component: () => import('../components/PostComponent.vue')
+  },
+  {
+    path: '/posts',
+    name: 'posts',
+    component: () => import('../components/PostsComponent.vue')
   }
 ]
 
