@@ -17,7 +17,7 @@ const createTablesQueries = [
     `CREATE TABLE IF NOT EXISTS "users" (
     "id" SERIAL PRIMARY KEY,
     "email" VARCHAR(200) NOT NULL,
-    "password" VARCHAR(200) NOT NULL;
+    "password" VARCHAR(200) NOT NULL
     );`,
     // makes sure that two users can not have the same email
     `CREATE UNIQUE INDEX IF NOT EXISTS "users_email_key" ON "users" ("email");`,
@@ -34,7 +34,7 @@ const createTables = async () => {
             // pool.query takes a client from the pool and gives it back by itself
             await pool.query(query);
         }
-        console.log('Tables "users" and "posts are ready"');
+        console.log('Tables "users" and "posts" are ready');
     } catch (error) {
         console.error('Could not create the tables:', error.stack);
     }

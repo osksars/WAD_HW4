@@ -1,23 +1,53 @@
 <template>
+
   <section id="posts" class="feed-wrapper">
 
-    <p>Feed load</p>
-    <ul class="feed">
-      <!-- one PostComponent per post; each one reads its own data from the store -->
-      <li v-for="id in postIds" :key="id">
-        <post-component :post-id="id"></post-component>
-      </li>
+    <!-- the feed -->
+    <ul class="feed" v-for="post in posts" :key="post.id">
+      <a :href="'/api/posts' + post.id">
+        <li>
+          {{ post.creationTime }}
+        </li>
+        <li>
+          {{ post.body }}
+        </li>
+      </a>
     </ul>
+
   </section>
+
 </template>
 
+
 <script>
-import PostComponent from './PostComponent.vue'
 
 export default {
   name: 'PostsComponent',
-  props: {
-  }
+  data() {
+    return {
+      posts: []
+    }
+  },
+  methods: {
+    fetchPosts() {
+      fetch(`http://localhost:3000/api/posts/`)
+        .then((response) => response.json())
+        .then((data) => (this.posts = data))
+        .catch((err) => console.log(err.message));
+    },
+  },
+  formatDate(isoString) {
+    const date = new Date(isoString + 'T00:00:00')
+    return date.toLocaleDateString('en-US', {
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric'
+    })
+  },
+  mounted() {
+    this.fetchPosts();
+    console.log("mounted");
+  },
 }
 </script>
 

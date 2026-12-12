@@ -2,18 +2,19 @@
 
   <HeaderComponent></HeaderComponent>
 
-  
-  <SignupComponent></SignupComponent>
+  <LoginComponent></LoginComponent>
+
 </template>
 
 <script>
 import HeaderComponent from '@/components/HeaderComponent.vue';
-import SignupComponent from '@/components/SignupComponent.vue';
+import LoginComponent from '../components/LoginComponent.vue';
 
 export default {
   name: 'LoginView',
   components: {
-    HeaderComponent
+    HeaderComponent,
+    LoginComponent
   }
 }
 </script>

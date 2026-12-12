@@ -1,9 +1,4 @@
 <template>
-
-  <div>
-    <router-link to="/">Add</router-link>
-  </div>
-  
 </template>
 
 <script>
