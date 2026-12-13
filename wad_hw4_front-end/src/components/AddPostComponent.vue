@@ -22,14 +22,14 @@ export default {
       fetch("http://localhost:3000/api/posts", {
         method: "POST",
         headers: {
-          "Content-Type": "application/json" // кажемо серверу, що шлемо JSON
+          "Content-Type": "application/json" // telling the server that the content we are sending is of JSON type
         },
-        credentials: 'include', // передаємо JWT-кукі
+        credentials: 'include', // passing the JWT cookie to the server
         body: JSON.stringify({ body: this.body })
       })
         .then((response) => {
           if (response.ok) {
-            this.$router.push("/"); // повертаємось на Home
+            this.$router.push("/"); // returns the user to home
           } else {
             console.log("Failed to add post");
           }
