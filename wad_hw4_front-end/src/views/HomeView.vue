@@ -1,12 +1,12 @@
 <template>
   <header-component></header-component>
 
-  <div class="home">
-    <posts-component></posts-component>
-  </div>
-
   <div>
     <button @click="logout"> Logout </button>
+  </div>
+
+  <div class="home">
+    <posts-component></posts-component>
   </div>
 
 </template>

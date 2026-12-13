@@ -8,52 +8,24 @@ import PostView from '../views/PostView.vue';
 import PostsView from '../views/PostsView.vue';
 import auth from '../Auth.js';
 
-const routes = [
-  {
-    path: '/',
-    name: 'home',
-    component: HomeView,
-    // beforeEnter: async (to, from, next) => {
-    //   let authResult = await auth.authenticated();
-    //   console.log('Home guard received:', authResult);
-    //   if (!authResult) {
-    //     next('/login')
-    //   } else {
-    //     next();
-    //   }
-    // }
-  },
-  {
-    path: '/contactus',
-    name: 'contactus',
-    component: ContactUsView
-  },
-  {
-    path: '/login',
-    name: 'login',
-    component: LoginView
-  },
-  {
-    path: '/signup',
-    name: 'signup',
-    component: SignupView
-  },
-  {
-    path: '/addpost',
-    name: 'addpost',
-    component: AddPostView
-  },
-  {
-    path: '/post',
-    name: 'post',
-    component: PostView
-  },
-  {
-    path: '/posts',
-    name: 'posts',
-    component: PostsView
+const requireAuth = async (to, from, next) => {
+  let authResult = await auth.authenticated();
+  if (!authResult) {
+    next('/login');
+  } else {
+    next();
   }
-]
+};
+
+const routes = [
+  { path: '/', name: 'home', component: HomeView, beforeEnter: requireAuth },
+  { path: '/contactus', name: 'contactus', component: ContactUsView },
+  { path: '/login', name: 'login', component: LoginView },
+  { path: '/signup', name: 'signup', component: SignupView },
+  { path: '/addpost', name: 'addpost', component: AddPostView, beforeEnter: requireAuth },
+  { path: '/post/:id', name: 'post', component: PostView, beforeEnter: requireAuth }, 
+  { path: '/posts', name: 'posts', component: PostsView }
+];
 
 const router = createRouter({
   history: createWebHashHistory(),

@@ -4,15 +4,20 @@
 
     <!-- the feed -->
     <ul class="feed" v-for="post in posts" :key="post.id">
-      <a :href="'/api/posts' + post.id">
+      <router-link :to="'/post/' + post.id">
         <li>
-          {{ post.creationTime }}
+          {{ formatDate(post.creationTime) }}
         </li>
         <li>
           {{ post.body }}
         </li>
-      </a>
+      </router-link>
     </ul>
+
+    <div class="buttons">
+          <button @click="$router.push('/addpost')">Add post</button>
+          <button @click="deleteAllPosts">Delete all</button>
+    </div>
 
   </section>
 
@@ -30,19 +35,31 @@ export default {
   },
   methods: {
     fetchPosts() {
-      fetch(`http://localhost:3000/api/posts/`)
+      fetch(`http://localhost:3000/api/posts/`, { credentials: 'include' })
         .then((response) => response.json())
         .then((data) => (this.posts = data))
         .catch((err) => console.log(err.message));
     },
-  },
-  formatDate(isoString) {
-    const date = new Date(isoString + 'T00:00:00')
+    deleteAllPosts() {
+      fetch("http://localhost:3000/api/posts", {
+        method: "DELETE",
+        credentials: 'include'
+      })
+        .then((response) => {
+          if (response.ok) {
+            this.posts = [];
+          }
+        })
+        .catch((err) => console.log(err.message));
+    },
+    formatDate(isoString) {
+    const date = new Date(isoString)
     return date.toLocaleDateString('en-US', {
       month: 'short',
       day: 'numeric',
       year: 'numeric'
     })
+  },
   },
   mounted() {
     this.fetchPosts();

@@ -1,7 +1,7 @@
 export default {
     user: { authenticated: false },
     authenticated: function () {
-        fetch("http://localhost:3000/auth/authenticate", {
+        return fetch("http://localhost:3000/auth/authenticate", {
             credentials: 'include'
         })
             .then((response) => response.json())

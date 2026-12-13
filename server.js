@@ -127,21 +127,21 @@ app.get('/auth/authenticate', (req, res) => {
     });
 });
 
-app.post('/api/posts/', async (req, res) => {
-    try {
-        console.log("a post request has arrived");
-        const post = req.body;
-        const newpost = await pool.query(
-            "INSERT INTO posttable(title, body, urllink) values ($1, $2, $3)    RETURNING*", [post.title, post.body, post.urllink]
-            // $1, $2, $3 are mapped to the first, second and third element of the passed array (post.title, post.body, post.urllink) 
-            // The RETURNING keyword in PostgreSQL allows returning a value from the insert or update statement.
-            // using "*" after the RETURNING keyword in PostgreSQL, will return everything
-        );
-        res.json(newpost);
-    } catch (err) {
-        console.error(err.message);
-    }
-});
+// app.post('/api/posts/', async (req, res) => {
+//     try {
+//         console.log("a post request has arrived");
+//         const post = req.body;
+//         const newpost = await pool.query(
+//             "INSERT INTO posttable(title, body, urllink) values ($1, $2, $3)    RETURNING*", [post.title, post.body, post.urllink]
+//             // $1, $2, $3 are mapped to the first, second and third element of the passed array (post.title, post.body, post.urllink) 
+//             // The RETURNING keyword in PostgreSQL allows returning a value from the insert or update statement.
+//             // using "*" after the RETURNING keyword in PostgreSQL, will return everything
+//         );
+//         res.json(newpost);
+//     } catch (err) {
+//         console.error(err.message);
+//     }
+// });
 
 // logout = deletes the jwt cookie
 app.get('/auth/logout', (req, res) => {
@@ -175,7 +175,7 @@ app.get('/api/posts/:id', requireAuth, async (req, res) => {
         if (id === null) return res.status(400).json({ error: "Invalid post id" });
 
         const post = await pool.query(
-            'SELECT "id", "body", "creationTime" FROM posts WHERE "id" $1', [id]
+            'SELECT "id", "body", "creationTime" FROM posts WHERE "id" = $1', [id]
         );
         if (post.rows.length === 0) return res.status(404).json({ error: "Post not found" });
         res.json(post.rows[0]);
