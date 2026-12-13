@@ -19,7 +19,7 @@ const requireAuth = async (to, from, next) => {
 
 const routes = [
   { path: '/', name: 'home', component: HomeView, beforeEnter: requireAuth },
-  { path: '/contactus', name: 'contactus', component: ContactUsView },
+  { path: '/contacts', name: 'contactus', component: ContactUsView },
   { path: '/login', name: 'login', component: LoginView },
   { path: '/signup', name: 'signup', component: SignupView },
   { path: '/addpost', name: 'addpost', component: AddPostView, beforeEnter: requireAuth },
