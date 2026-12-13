@@ -10,7 +10,8 @@ export default {
                 return this.user.authenticated;
             })
             .catch((e) => {
-                console.log("error logout");
+                console.log("error authenticating");
+                return false;
             });
     }
 }

@@ -1,16 +1,18 @@
 <template>
-
-  <form>
-    <label> Email </label>
-    <input v-model="email" placeholder="Email">
-    <label> Password </label>
-    <input v-model="password" placeholder="Password">
-  </form>
-
-  <div>
-    <button @click="signup" class="center"> Singup </button>
+  <div class="form">
+    <form @submit.prevent="signup">
+      <div>
+        <label>Email</label>
+        <input type="email" required v-model="email" placeholder="Email">
+      </div>
+      <div>
+        <label>Password</label>
+        <input type="password" required v-model="password" placeholder="Password">
+      </div>
+      <p v-if="message" class="error">{{ message }}</p>
+      <button type="submit">Signup</button>
+    </form>
   </div>
-
 </template>
 
 <script>
@@ -19,32 +21,36 @@ export default {
   data() {
     return {
       email: '',
-      password: ''
+      password: '',
+      message: ''
     }
   },
-  props: {
-  },
   methods: {
-    signup() {
-      var data = { email: this.email, password: this.password };
-      fetch("http://localhost:3000/auth/signup", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", },
-        credentials: 'include',
-        body: JSON.stringify(data)
-      })
-        .then((response) => response.json())
-        .then(() => {
-          console.log(data);
-          location.assign("/");
-        })
-        .catch((e) => {
-          console.log("error");
+    async signup() {
+      this.message = '';
+      try {
+        const response = await fetch("http://localhost:3000/auth/signup", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: 'include',
+          body: JSON.stringify({ email: this.email, password: this.password })
         });
+        const data = await response.json();
+        if (!response.ok) {
+          this.message = data.error || "Signup failed";
+          return;
+        }
+        this.$router.push("/");
+      } catch (e) {
+        this.message = "Could not reach the server";
+      }
     }
   }
 }
 </script>
 
 <style scoped>
+.error {
+  color: #c0392b
+}
 </style>

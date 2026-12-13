@@ -1,7 +1,12 @@
 <template>
-
   <HeaderComponent></HeaderComponent>
 
+  <div class="form">
+    <h2>Contacts</h2>
+    <p>Email: postit@example.com</p>
+    <p>Phone: +386 1 234 5678</p>
+    <p>Address: Večna pot 113, 1000 Ljubljana</p>
+  </div>
 </template>
 
 <script>
@@ -14,6 +19,3 @@ export default {
   }
 }
 </script>
-
-<style scoped>
-</style>
