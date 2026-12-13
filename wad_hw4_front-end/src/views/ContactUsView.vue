@@ -1,6 +1,7 @@
 <template>
   <HeaderComponent></HeaderComponent>
 
+  <!-- contacts info -->
   <div class="form">
     <h2>Contacts</h2>
     <p>Email: postit@example.com</p>

@@ -1,4 +1,5 @@
 <template>
+  <!-- the login form -->
   <div class="form">
     <form @submit.prevent="login">
       <div>
@@ -27,6 +28,7 @@ export default {
     }
   },
   methods: {
+    // the login function (gets triggered when the login button is clicked on)
     async login() {
       this.message = '';
       try {

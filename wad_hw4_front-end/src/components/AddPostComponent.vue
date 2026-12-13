@@ -1,4 +1,5 @@
 <template>
+  <!-- the addpost form for adding a new post -->
   <div class="form">
     <h3>Add Post</h3>
     <label for="body">Body</label>
@@ -16,6 +17,7 @@ export default {
     };
   },
   methods: {
+    // the addpost function (gets triggered when the add post button is clicked on)
     addPost() {
       fetch("http://localhost:3000/api/posts", {
         method: "POST",

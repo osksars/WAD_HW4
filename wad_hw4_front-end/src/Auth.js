@@ -1,5 +1,6 @@
 export default {
     user: { authenticated: false },
+    // the authentication function for the front-end
     authenticated: function () {
         return fetch("http://localhost:3000/auth/authenticate", {
             credentials: 'include'

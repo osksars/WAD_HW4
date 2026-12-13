@@ -5,9 +5,9 @@ import LoginView from '../views/LoginView.vue';
 import SignupView from '../views/SignupView.vue';
 import AddPostView from '../views/AddPostView.vue';
 import PostView from '../views/PostView.vue';
-import PostsView from '../views/PostsView.vue';
 import auth from '../Auth.js';
 
+// using the authentication method to guard routes
 const requireAuth = async (to, from, next) => {
   let authResult = await auth.authenticated();
   if (!authResult) {
@@ -23,8 +23,7 @@ const routes = [
   { path: '/login', name: 'login', component: LoginView },
   { path: '/signup', name: 'signup', component: SignupView },
   { path: '/addpost', name: 'addpost', component: AddPostView, beforeEnter: requireAuth },
-  { path: '/post/:id', name: 'post', component: PostView, beforeEnter: requireAuth }, 
-  { path: '/posts', name: 'posts', component: PostsView }
+  { path: '/post/:id', name: 'post', component: PostView, beforeEnter: requireAuth }
 ];
 
 const router = createRouter({

@@ -1,11 +1,9 @@
-// server.js
 const express = require('express');
 const pool = require('./database');
 const cors = require('cors');
 const bcrypt = require('bcrypt');
 const cookieParser = require('cookie-parser');
 const jwt = require('jsonwebtoken');
-// const { useId } = require('react');
 
 const port = process.env.PORT || 3000;
 
@@ -19,7 +17,7 @@ app.use(express.json());  // parses incoming JSON bodies
 app.use(cookieParser());  // fills req.cookies
 
 const secret = process.env.JWT_SECRET || "change-this-secret-in-a-real-app";
-const maxAge = 60 * 60; // jwt expiresIn is in SECONDS (cookie maxAge is in miliseconds)
+const maxAge = 60 * 60; // jwt expiresIn is in SECONDS (cookie maxAge is in milliseconds)
 
 const generateJWT = (id) => {
     return jwt.sign({ id }, secret, { expiresIn: maxAge })
@@ -30,8 +28,8 @@ const sendToken = (res, status, userId) => {
     const token = generateJWT(userId);
     res
         .status(status)
-        .cookie('jwt', token, {maxAge: maxAge * 1000, httpOnly: true})
-        .json({ user_id: userId})
+        .cookie('jwt', token, { maxAge: maxAge * 1000, httpOnly: true })
+        .json({ user_id: userId })
 }
 
 // puts the JWT in an httpOnly cookie
@@ -65,18 +63,18 @@ const validateBody = (body) => {
 
 // AUTH
 
-app.post('/auth/signup', async(req, res) => {
+app.post('/auth/signup', async (req, res) => {
     try {
         console.log("a signup request has arrived");
         const { email, password } = req.body || {};
         if (!email || !password) {
-            return res.status(400).json({ error: "Email and password are required"});
+            return res.status(400).json({ error: "Email and password are required" });
         }
 
         // does such a user already exist?
         const existing = await pool.query('SELECT id FROM users WHERE email = $1', [email]);
         if (existing.rows.length > 0) {
-            return res.status(409).json({ error: "A user with this email already exists"});
+            return res.status(409).json({ error: "A user with this email already exists" });
         }
 
         const bcryptPassword = await bcrypt.hash(password, 10); // hash (with a random salt)
@@ -84,7 +82,7 @@ app.post('/auth/signup', async(req, res) => {
             'INSERT INTO users(email,password) VALUES ($1, $2) RETURNING id', [email, bcryptPassword]
         );
         sendToken(res, 201, authUser.rows[0].id);
-    } catch(err) {
+    } catch (err) {
         console.error(err.message);
         res.status(500).json({ error: err.message });
     }
@@ -102,12 +100,12 @@ app.post('/auth/login', async (req, res) => {
         const user = await pool.query("SELECT * FROM users WHERE email = $1", [email]);
         if (user.rows.length === 0) return res.status(401).json({ error: "User is not registered" });
 
-        
+
         const validPassword = await bcrypt.compare(password, user.rows[0].password);
         if (!validPassword) return res.status(401).json({ error: "Incorrect password" });
 
         sendToken(res, 200, user.rows[0].id);
-    } catch(err) {
+    } catch (err) {
         console.error(err.message);
         res.status(500).json({ error: err.message });
     }
@@ -126,22 +124,6 @@ app.get('/auth/authenticate', (req, res) => {
         res.json({ authenticated: true });
     });
 });
-
-// app.post('/api/posts/', async (req, res) => {
-//     try {
-//         console.log("a post request has arrived");
-//         const post = req.body;
-//         const newpost = await pool.query(
-//             "INSERT INTO posttable(title, body, urllink) values ($1, $2, $3)    RETURNING*", [post.title, post.body, post.urllink]
-//             // $1, $2, $3 are mapped to the first, second and third element of the passed array (post.title, post.body, post.urllink) 
-//             // The RETURNING keyword in PostgreSQL allows returning a value from the insert or update statement.
-//             // using "*" after the RETURNING keyword in PostgreSQL, will return everything
-//         );
-//         res.json(newpost);
-//     } catch (err) {
-//         console.error(err.message);
-//     }
-// });
 
 // logout = deletes the jwt cookie
 app.get('/auth/logout', (req, res) => {
@@ -163,7 +145,7 @@ app.get('/api/posts', requireAuth, async (req, res) => {
         res.json(posts.rows);
     } catch (err) {
         console.error(err.message);
-        res.status(500).json({ error: err.message});
+        res.status(500).json({ error: err.message });
     }
 });
 
@@ -185,7 +167,7 @@ app.get('/api/posts/:id', requireAuth, async (req, res) => {
     }
 });
 
-// add a post: the client sends only { body }, the date is set by the database
+// add a post: the client sends only { body }; the date is set by the database
 app.post('/api/posts', requireAuth, async (req, res) => {
     try {
         console.log("add a post request has arrived");
@@ -203,7 +185,7 @@ app.post('/api/posts', requireAuth, async (req, res) => {
     }
 });
 
-// update a postL the client send { body }
+// update a post whose { body } the client has sent 
 app.put('/api/posts/:id', requireAuth, async (req, res) => {
     try {
         console.log("update a post request has arrived");

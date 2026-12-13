@@ -1,10 +1,12 @@
 <template>
   <header-component></header-component>
 
+  <!-- the logout button -->
   <div>
     <button @click="logout"> Logout </button>
   </div>
 
+  <!-- the feed -->
   <div class="home">
     <posts-component></posts-component>
   </div>
@@ -22,6 +24,7 @@ export default {
     PostsComponent
   },
   methods: {
+    // the logout method (gets triggered when the logout button is clicked on)
     logout() {
       fetch("http://localhost:3000/auth/logout", {
         credentials: 'include'

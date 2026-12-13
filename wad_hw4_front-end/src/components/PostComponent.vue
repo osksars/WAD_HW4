@@ -1,4 +1,5 @@
 <template>
+  <!-- form in which you can edit the posts -->
   <div class="form">
     <h3>A Post</h3>
     <label for="body">Body</label>
@@ -19,6 +20,7 @@ export default {
     };
   },
   methods: {
+    // fetches a specific post with a corresponding id (the functions gets triggered when a post is clicked on)
     fetchPost(id) {
       fetch(`http://localhost:3000/api/posts/${id}`, {
         credentials: 'include'
@@ -29,6 +31,7 @@ export default {
         })
         .catch((err) => console.log(err.message));
     },
+    // updates an existing post (the functions gets triggered when the button is clicked on)
     updatePost() {
       const id = this.$route.params.id;
       fetch(`http://localhost:3000/api/posts/${id}`, {
@@ -46,6 +49,7 @@ export default {
         })
         .catch((err) => console.log(err.message));
     },
+    // deletes a specific post (the functions gets triggered when the button is clicked on)
     deletePost() {
       const id = this.$route.params.id;
       fetch(`http://localhost:3000/api/posts/${id}`, {
@@ -60,6 +64,7 @@ export default {
         .catch((err) => console.log(err.message));
     }
   },
+  // activates the function for fetching a single post
   mounted() {
     this.fetchPost(this.$route.params.id);
   }

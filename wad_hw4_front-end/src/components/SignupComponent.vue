@@ -1,4 +1,5 @@
 <template>
+  <!-- the signup form -->
   <div class="form">
     <form @submit.prevent="signup">
       <div>
@@ -26,6 +27,7 @@ export default {
     }
   },
   methods: {
+    // the signup method that communicates with the back-end
     async signup() {
       this.message = '';
       try {
