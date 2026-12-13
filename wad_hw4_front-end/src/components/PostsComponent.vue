@@ -5,12 +5,8 @@
     <!-- the feed -->
     <ul class="feed" v-for="post in posts" :key="post.id">
       <router-link :to="'/post/' + post.id">
-        <li>
-          {{ formatDate(post.creationTime) }}
-        </li>
-        <li>
-          {{ post.body }}
-        </li>
+        <p> {{ formatDate(post.creationTime) }} </p>
+        <p> {{ post.body }} </p>
       </router-link>
     </ul>
 
